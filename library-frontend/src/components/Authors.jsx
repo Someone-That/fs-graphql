@@ -1,7 +1,31 @@
+import { ALL_AUTHORS, EDIT_BIRTH } from "../queries"
+import { useState } from 'react'
+import { useMutation } from '@apollo/client/react'
+
 const Authors = (props) => {
+  const [name, setName] = useState('')
+  const [born, setBorn] = useState('')
+
+  const [editAuthor] = useMutation(EDIT_BIRTH, {
+      refetchQueries: [{ query: ALL_AUTHORS }],
+    })
+
   if (!props.show) {
     return null
   }
+
+  const submit = async (event) => {
+    event.preventDefault()
+    const setBornTo = born
+
+    await editAuthor({
+      variables: { name, setBornTo: Number(setBornTo) },
+    })
+
+    setName('')
+    setBorn('')
+  }
+
   const authors = props.authors
 
   return (
@@ -23,6 +47,25 @@ const Authors = (props) => {
           ))}
         </tbody>
       </table>
+
+      <h3>Set birthyear</h3>
+      <form onSubmit={submit}>
+        <div>
+          name
+          <input
+            value={name}
+            onChange={({ target }) => setName(target.value)}
+          />
+        </div>
+        <div>
+          born
+          <input
+            value={born}
+            onChange={({ target }) => setBorn(target.value)}
+          />
+        </div>
+        <button type="submit">update author</button>
+      </form>
     </div>
   )
 }
