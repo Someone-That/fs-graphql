@@ -5,7 +5,23 @@ const resolvers = {
   Query: {
     bookCount: async () => Book.collection.countDocuments(),
     authorCount: async () => Author.collection.countDocuments(),
-    allBooks: async () => Book.find({}),
+    allBooks: async (root, args) => {
+      const filter = {}
+
+      if (args.author) {
+        const author = await Author.findOne({ name: args.author })
+        if (!author) {
+          return []
+        }
+        filter.author = author._id
+      }
+
+      if (args.genre) {
+        filter.genres = args.genre
+      }
+
+      return Book.find(filter).populate('author')
+    },
     allAuthors: async () => Author.find({}),
   },
   Mutation: {
@@ -18,7 +34,8 @@ const resolvers = {
       }
 
       const book = new Book({ ...args, author: author._id })
-      return book.save()
+      await book.save()
+      return book.populate('author')
     },
     editAuthor: async (root, args) => {
       const author = await Author.findOne({ name: args.name })
