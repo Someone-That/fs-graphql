@@ -30,6 +30,9 @@ const resolvers = {
       return context.currentUser
     }
   },
+  Author: {
+    bookCount: async (author) => Book.countDocuments({ author: author._id }),
+  },
   Mutation: {
     addBook: async (root, args, context) => {
       const currentUser = context.currentUser
