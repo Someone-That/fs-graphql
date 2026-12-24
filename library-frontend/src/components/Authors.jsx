@@ -53,25 +53,30 @@ const Authors = (props) => {
           <h3>Set birthyear</h3>
           <form onSubmit={submit}>
             <div>
-              name
-              <select
-                value={name}
-                onChange={({ target }) => setName(target.value)}
-              >
-                <option value=""></option>
-                {authors.map((a) => (
-                  <option value={a.name} key={a.id}>
-                    {a.name}
-                  </option>
-                ))}
-              </select>
+              <label>
+                name
+                <select
+                  name="name"
+                  value={name}
+                  onChange={({ target }) => setName(target.value)}
+                >
+                  <option value=""></option>
+                  {authors.map((a) => (
+                    <option value={a.name} key={a.id}>
+                      {a.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
             </div>
             <div>
-              born
-              <input
-                value={born}
-                onChange={({ target }) => setBorn(target.value)}
-              />
+              <label>
+                born
+                <input
+                  value={born}
+                  onChange={({ target }) => setBorn(target.value)}
+                />
+              </label>
             </div>
             <button type="submit">update author</button>
           </form>

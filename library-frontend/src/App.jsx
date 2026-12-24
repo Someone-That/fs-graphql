@@ -65,7 +65,7 @@ const App = () => {
       <Books
         show={page}
         books={booksResult.data.allBooks}
-        favouriteGenre={favouriteGenreResult.data.me.favoriteGenre}
+        favouriteGenre={favouriteGenreResult.data?.me?.favoriteGenre}
       />
 
       <NewBook show={page === 'add'} />
