@@ -58,3 +58,11 @@ export const LOGIN = gql`
     }
   }
 `
+
+export const FAVOURITE_GENRE = gql`
+  query {
+    me {
+      favoriteGenre
+    }
+  }
+`
